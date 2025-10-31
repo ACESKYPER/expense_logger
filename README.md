@@ -1,69 +1,208 @@
-#  Simple Expense Logger
+#  Expense Logger
 
-## Introduction
-The **Simple Expense Logger** is a personal finance tracking app built using **Flutter** and **Dart**.  
-It allows users to record daily expenses, view summaries, and manage their financial habits through an intuitive, easy-to-use interface.
-
-This project will also include an **API call** to demonstrate connecting Flutter with external data sources — a key step in learning how mobile apps interact with web services.
-
-Through this project, I will be learning:
-- The fundamentals of **Flutter** for cross-platform app development  
-- The **Dart** programming language  
-- How to make **API calls** and handle asynchronous data in Flutter  
+##  Project Overview
+**Title:** Expense Logger  
+**Objective:** A personal finance tracker app for managing, saving, and visualizing daily expenses.  
+**Technology Used:** Flutter + Dart  
+**IDE:** Visual Studio Code  
 
 ---
 
-##  MVP (Minimum Viable Product)
-###  Core Features
-- **Add Expense / Task:** Enter expense name and amount  
-- **Mark as Complete / Paid:** Mark an expense as settled  
-- **Delete Expense / Task:** Remove an expense from the list  
+##  Project Goal
+A mobile and web-ready Flutter app that demonstrates essential Dart and Flutter concepts including:
+- Persistent data storage  
+- UI state management  
+- Data visualization  
+- Responsive UI for Chrome and mobile  
 
-###  Future Enhancements
-- Filter expenses by date  
-- Show total spent for day/week/month  
-- Visual analytics (pie charts using `fl_chart`)  
-- Local data storage using `shared_preferences`  
-- API integration for remote data persistence  
+The **Expense Logger** helps users manage their spending habits by tracking expenses, auto-saving data, and visualizing spending distribution through pie charts.
 
 ---
 
-##  Learning Plan
-
-| Stage | Focus | Topics |
-|-------|--------|--------|
-| **1. Introduction to Flutter & Dart** | Understand what Flutter and Dart are, and how they work together. | - Flutter architecture<br>- Dart basics (variables, data types, functions) |
-| **2. Setup & Configuration** | Install Flutter SDK, VS Code, and Android Studio. | - Environment setup<br>- Running `flutter doctor`<br>- Creating the first project |
-| **3. Syntax & Structure** | Learn Dart syntax and how to structure a Flutter project. | - Widgets, State, and UI basics<br>- Scaffold, AppBar, ListView |
-| **4. Implement MVP Features** | Build the core Expense Logger features. | - Adding, marking, deleting expenses |
-| **5. API Integration** | Learn to call APIs using Dart’s `http` package. | - GET and POST requests<br>- JSON parsing |
-| **6. Polish & Deployment** | Improve UI and test the app. | - Styling<br>- Debugging<br>- Testing on emulator/device |
+##  Core Concepts Demonstrated
+-  Flutter Widgets and Material Design principles  
+-  Persistent Local Storage (SharedPreferences)  
+-  Stateful Widgets and State Management  
+-  Dynamic Chart Visualization using `fl_chart`  
+-  Asynchronous operations with Futures and async/await  
+-  Data-driven UI rendering  
 
 ---
 
-## Tools & Technologies
-- **Flutter SDK** — UI framework for app development  
-- **Dart** — programming language used by Flutter  
-- **VS Code** — code editor  
-- **Android Studio** — Android SDK and emulator  
-- **HTTP Package** — for API requests  
-- **Shared Preferences** *(optional)* — local data persistence  
+## ✨ Application Features
+ Add expense entries with title, amount, and category  
+ Automatically saves user data locally (no account needed)  
+ Generates expense breakdown using interactive pie charts  
+ Uses SharedPreferences for instant data recall after app restarts  
+ Clean, intuitive interface built for accessibility  
+ Logout/Quit option that safely stores data before exiting  
 
 ---
 
-## Expected Outcome
-By the end of this project, I will have:
-- A functional **mobile expense tracking app**  
-- A strong foundation in **Flutter + Dart**  
-- Experience with **API integration** and state management  
+##  About Flutter
+**Flutter** is an open-source framework by Google for building beautiful, natively compiled applications for mobile, web, and desktop from a single codebase.  
+
+**Dart** is the programming language used with Flutter, designed for fast development and expressive UI.
 
 ---
 
-## Preview (Future)
-*App screenshots and UI preview will be added once development is complete.*
+## 🛠️ Installation Guide
+
+### Step 1: Prerequisites
+Make sure the following tools are installed and configured:
+-  **Flutter SDK** (version `>=3.0.0 <4.0.0`)
+-  **Dart SDK**
+-  **Visual Studio Code** with Flutter/Dart extensions
+-  **Chrome or Android Emulator**
+-  **Windows Developer Mode** enabled  
+  *(To enable, run this command in PowerShell:)*  
+  ```bash
+  start ms-settings:developers
+  ```
 
 ---
 
-## License
-This project is open-source under the [MIT License](https://opensource.org/licenses/MIT).
+### Step 2: Clone the Repository
+```bash
+git clone https://github.com/ACESKYPER/expense_logger.git
+cd expense_logger
+```
 
+---
+
+### Step 3: Install Dependencies
+```bash
+flutter pub get
+```
+
+You should see:
+```
+Got dependencies!
+6 packages have newer versions incompatible with dependency constraints.
+```
+*(This is normal as Flutter locks compatible versions.)*
+
+---
+
+### Step 4: Run the Application
+Run on Chrome:
+```bash
+flutter run -d chrome
+```
+Run on Windows:
+```bash
+flutter run -d windows
+```
+
+---
+
+##  Environment Configuration
+**pubspec.yaml:**
+```yaml
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.2
+  cupertino_icons: ^1.0.8
+  shared_preferences: ^2.2.2
+  fl_chart: ^0.69.0
+```
+
+**Environment:**
+- Flutter SDK: >=3.0.0 <4.0.0  
+- IDE: Visual Studio Code  
+- Platform: Chrome + Windows  
+
+---
+
+##  Expected App Behavior
+- Adds new expenses dynamically  
+- Automatically **saves and restores** user data on app restart  
+- Displays a **visual pie chart** for expense summaries  
+- Allows **safe logout or quit** with final data saved  
+
+---
+
+##  Project Structure
+```text
+expense_logger/
+├── lib/
+│   ├── main.dart
+│   ├── pages/
+│   │   └── home_page.dart
+│   ├── services/
+│   │   └── api_service.dart
+│   └── widgets/
+│       └── expense_tile.dart
+├── pubspec.yaml
+└── README.md
+```
+
+---
+
+##  Example UI Flow
+1. Launch the app — Home screen displays expense overview  
+2. Tap ➕ to add a new expense  
+3. Expense instantly updates and auto-saves  
+4. Pie chart updates visually  
+5. Tap logout/quit to safely save and close the app  
+
+---
+
+##  Future Improvements
+-  Cloud sync using Firebase  
+-  Categorize expenses by type  
+-  Dark/light theme toggle  
+-  Export data to CSV/PDF  
+-  Implement user authentication  
+
+---
+
+## 🔧 Common Issues and Fixes
+
+**Issue 1:**  
+ *Building with plugins requires symlink support*  
+**Fix:** Enable Developer Mode using:  
+```bash
+start ms-settings:developers
+```
+
+**Issue 2:**  
+ *Packages not found (shared_preferences / fl_chart)*  
+**Fix:**  
+```bash
+flutter clean
+flutter pub get
+```
+
+**Issue 3:**  
+ *Data lost after restart*  
+**Fix:** Ensure SharedPreferences save/load logic runs in `initState()` and `setState()`.
+
+---
+
+##  AI Prompt Journal
+
+**Prompt 1:**  
+> “How can I make my Flutter app remember user data after restart?”  
+**AI Response:** Used SharedPreferences to save and restore expense data automatically.
+
+**Prompt 2:**  
+> “My app says symlink not supported.”  
+**AI Response:** Enabled Windows Developer Mode.
+
+**Prompt 3:**  
+> “Create a logout button that saves user data.”  
+**AI Response:** Added logout option that commits SharedPreferences data before exit.
+
+---
+
+##  Learning Resources
+- [Flutter Documentation](https://flutter.dev/docs)  
+- [Dart Language Tour](https://dart.dev/guides/language/language-tour)  
+- [Shared Preferences Package](https://pub.dev/packages/shared_preferences)  
+- [fl_chart Package](https://pub.dev/packages/fl_chart)  
+
+---
+
+ *Built with , Flutter, and Dart by [KERRY FRANCIS]*

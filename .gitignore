@@ -43,3 +43,40 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+# Flutter/Dart/Pub related
+.dart_tool/
+.packages
+build/
+.pub-cache/
+.pub/
+
+# Android related
+android/.gradle/
+android/app/build/
+**/local.properties
+
+# iOS/Xcode related
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+ios/ServiceDefinitions.json
+ios/Runner.xcworkspace/
+ios/DerivedData/
+ios/build/
+
+# Windows related
+windows/runner/Release/
+windows/runner/Debug/
+windows/.vs/
+
+# VS Code
+.vscode/
+.idea/
+
+# Misc
+*.log
+*.lock
+*.tmp
+*.bak
+*.swp
